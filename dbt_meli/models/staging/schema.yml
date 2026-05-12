@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_products
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+      - name: current_stock
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0] # Opcional: solo si quieres validar algo específico.
+  
+  - name: stg_sales
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: product_id
+        tests:
+          - relationships:
+              to: ref('stg_products')
+              field: product_id

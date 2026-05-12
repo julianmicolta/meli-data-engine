@@ -1,0 +1,9 @@
+dagster
+dagster-cloud
+dagster-webserver
+dagster-dbt
+pandas
+psycopg2-binary
+
+[dev]
+pytest

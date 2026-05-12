@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: inventory_pipeline
+Version: 0.1.0
+Summary: Pipeline de inventario para prueba técnica MELI
+Requires-Python: <3.15,>=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: dagster
+Requires-Dist: dagster-cloud
+Requires-Dist: dagster-webserver
+Requires-Dist: dagster-dbt
+Requires-Dist: pandas
+Requires-Dist: psycopg2-binary
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"

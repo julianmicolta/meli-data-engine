@@ -1,0 +1,28 @@
+services:
+  localstack:
+    image: localstack/localstack:3.0.0
+    container_name: meli_localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3
+      - DOCKER_HOST=unix:///var/run/docker.sock
+
+  db:
+    image: postgres:15
+    container_name: meli_inventory_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: meli_password
+      POSTGRES_DB: inventory_db
+    ports:
+      - "5450:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+volumes:
+  postgres_data:

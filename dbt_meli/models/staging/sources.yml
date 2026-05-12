@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw_data
+    database: inventory_db
+    schema: raw
+    tables:
+      - name: products
+      - name: sales
